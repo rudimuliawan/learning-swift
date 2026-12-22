@@ -25,7 +25,7 @@ struct FlowApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            HabitListView()
         }
         .modelContainer(sharedModelContainer)
     }
