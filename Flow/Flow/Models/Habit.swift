@@ -23,7 +23,14 @@ struct Habit: Identifiable, Hashable {
   
     var name: String
     var checkIns: [Date]
-  
+
+    var isDoneToday: Bool {
+        let today = Date.now.startOfDay
+        return self.checkIns.contains {
+            $0.startOfDay == today
+        }
+    }
+
     func currentStreak() -> Int {
         let checkInDays = Set(self.checkIns.map(\.startOfDay))
     
@@ -40,5 +47,16 @@ struct Habit: Identifiable, Hashable {
         }
     
         return streak
+    }
+    
+    mutating func toggleToday() {
+        if self.isDoneToday {
+            let today = Date.now.startOfDay
+            self.checkIns.removeAll(where: {
+                $0.startOfDay == today
+            })
+        } else {
+            self.checkIns.append(Date.now)
+        }
     }
 }

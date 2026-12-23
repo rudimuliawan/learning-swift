@@ -8,10 +8,20 @@
 import SwiftUI
 
 struct HabitRow: View {
-    let habit: Habit
+    @Binding var habit: Habit
     
     var body: some View {
         HStack() {
+            Button {
+                habit.toggleToday()
+            } label: {
+                if habit.isDoneToday {
+                    Image(systemName: "checkmark.circle.fill")
+                } else {
+                    Image(systemName: "circle")
+                }
+            } .buttonStyle(.borderless)
+            
             Text(habit.name)
             Spacer()
             Text("\(habit.currentStreak())")
@@ -20,6 +30,6 @@ struct HabitRow: View {
 }
 
 #Preview {
-    let habits = Habit.samples
-    HabitRow(habit: habits.first!)
+    @Previewable @State var habits = Habit.samples
+    HabitRow(habit: $habits.first!)
 }
