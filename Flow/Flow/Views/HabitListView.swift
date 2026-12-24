@@ -48,7 +48,7 @@ struct HabitListView: View {
                 }
             }
             .sheet(isPresented: $isAdding) {
-                HabitFormView { name in
+                HabitFormView(title: "Add New Habit", name: "") { name in
                     store.add(name: name)
                 }
             }

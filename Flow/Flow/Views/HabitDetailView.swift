@@ -10,6 +10,7 @@ import SwiftUI
 struct HabitDetailView: View {
 
     @Binding var habit: Habit
+    @State private var isEditing = false
 
     var body: some View {
         VStack {
@@ -21,17 +22,33 @@ struct HabitDetailView: View {
                 habit.toggleToday()
             } label: {
                 if habit.isDoneToday {
-                    Text("Cancel")
+                    Text("Undo")
                 } else {
                     Text("Complete Today!")
                 }
             }
         }
         .navigationTitle(habit.name)
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    isEditing = true
+                } label: {
+                    Image(systemName: "pencil")
+                }
+            }
+        }
+        .sheet(isPresented: $isEditing) {
+            HabitFormView(title: "Edit Habit", name: habit.name) { newName in
+                habit.name = newName
+            }
+        }
     }
 }
 
 #Preview {
     @Previewable @State var habit = Habit.samples.first!
-    HabitDetailView(habit: $habit)
+    NavigationStack {
+        HabitDetailView(habit: $habit)
+    }
 }
