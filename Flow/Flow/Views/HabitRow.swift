@@ -8,10 +8,11 @@
 import SwiftUI
 
 struct HabitRow: View {
+
     @Binding var habit: Habit
-    
+
     var body: some View {
-        HStack() {
+        HStack {
             Button {
                 habit.toggleToday()
             } label: {
@@ -20,8 +21,8 @@ struct HabitRow: View {
                 } else {
                     Image(systemName: "circle")
                 }
-            } .buttonStyle(.borderless)
-            
+            }.buttonStyle(.borderless)
+
             Text(habit.name)
             Spacer()
             Text("\(habit.currentStreak())")

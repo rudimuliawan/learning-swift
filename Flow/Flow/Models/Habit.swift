@@ -44,10 +44,10 @@ struct Habit: Identifiable, Hashable {
             streak += 1
             day = day.previousDay
         }
-    
+
         return streak
     }
-    
+
     mutating func toggleToday() {
         if self.isDoneToday {
             let today = Date.now.startOfDay

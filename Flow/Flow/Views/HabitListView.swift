@@ -8,8 +8,10 @@
 import SwiftUI
 
 struct HabitListView: View {
+
     @State private var store = HabitStore()
-    
+    @State private var isAdding = false
+
     var body: some View {
         NavigationStack {
             List {
@@ -19,18 +21,37 @@ struct HabitListView: View {
                             HabitRow(habit: $habit)
                         }
                     }
+                    .onDelete { offsets in
+                        store.delete(at: offsets)
+                    }
                 } header: {
-                    Text("\(store.doneCount) of \(store.habits.count) done today")
+                    Text(
+                        "\(store.doneCount) of \(store.habits.count) done today"
+                    )
                 }
             }
             .navigationDestination(for: Habit.self) { habit in
                 if let index = store.habits.firstIndex(
-                    where: {$0.id == habit.id}
+                    where: { $0.id == habit.id }
                 ) {
                     HabitDetailView(habit: $store.habits[index])
                 }
             }
             .navigationTitle("Habits")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        isAdding = true
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+                }
+            }
+            .sheet(isPresented: $isAdding) {
+                HabitFormView { name in
+                    store.add(name: name)
+                }
+            }
         }
     }
 }
@@ -38,4 +59,3 @@ struct HabitListView: View {
 #Preview {
     HabitListView()
 }
-    

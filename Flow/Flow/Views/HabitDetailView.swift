@@ -8,12 +8,14 @@
 import SwiftUI
 
 struct HabitDetailView: View {
+
     @Binding var habit: Habit
-    
+
     var body: some View {
-        VStack() {
+        VStack {
             Text(
-                "Streak: \(habit.currentStreak()) hari").padding().background(.orange)
+                "Streak: \(habit.currentStreak()) hari"
+            ).padding().background(.orange)
             Text("Total check-in: \(habit.checkIns.count)")
             Button {
                 habit.toggleToday()
