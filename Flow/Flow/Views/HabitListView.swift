@@ -8,27 +8,27 @@
 import SwiftUI
 
 struct HabitListView: View {
-    @State private var habits = Habit.samples
-
-    private var doneCount: Int {
-        return habits.filter({$0.isDoneToday}).count
-    }
-
+    @State private var store = HabitStore()
+    
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    ForEach($habits) { $habit in
+                    ForEach($store.habits) { $habit in
                         NavigationLink(value: habit) {
                             HabitRow(habit: $habit)
                         }
                     }
                 } header: {
-                    Text("\(doneCount) of \($habits.count) done today")
+                    Text("\(store.doneCount) of \(store.habits.count) done today")
                 }
             }
             .navigationDestination(for: Habit.self) { habit in
-                HabitDetailView(habit: habit)
+                if let index = store.habits.firstIndex(
+                    where: {$0.id == habit.id}
+                ) {
+                    HabitDetailView(habit: $store.habits[index])
+                }
             }
             .navigationTitle("Habits")
         }

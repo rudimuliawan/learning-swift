@@ -8,17 +8,28 @@
 import SwiftUI
 
 struct HabitDetailView: View {
-    let habit: Habit
+    @Binding var habit: Habit
     
     var body: some View {
         VStack() {
-            Text("Streak: \(habit.currentStreak()) hari").padding().background(.orange)
+            Text(
+                "Streak: \(habit.currentStreak()) hari").padding().background(.orange)
             Text("Total check-in: \(habit.checkIns.count)")
+            Button {
+                habit.toggleToday()
+            } label: {
+                if habit.isDoneToday {
+                    Text("Cancel")
+                } else {
+                    Text("Complete Today!")
+                }
+            }
         }
         .navigationTitle(habit.name)
     }
 }
 
 #Preview {
-    HabitDetailView(habit: Habit.samples.first!)
+    @Previewable @State var habit = Habit.samples.first!
+    HabitDetailView(habit: $habit)
 }

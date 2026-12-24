@@ -20,7 +20,6 @@ extension Habit {
 
 struct Habit: Identifiable, Hashable {
     let id = UUID()
-  
     var name: String
     var checkIns: [Date]
 
@@ -33,14 +32,14 @@ struct Habit: Identifiable, Hashable {
 
     func currentStreak() -> Int {
         let checkInDays = Set(self.checkIns.map(\.startOfDay))
-    
+
         var streak = 0
         var day = Date.now.startOfDay
-    
+
         if !checkInDays.contains(day) {
             day = day.previousDay
         }
-    
+
         while checkInDays.contains(day) {
             streak += 1
             day = day.previousDay
