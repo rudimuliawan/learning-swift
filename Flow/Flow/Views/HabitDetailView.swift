@@ -9,7 +9,7 @@ import SwiftUI
 
 struct HabitDetailView: View {
 
-    @Binding var habit: Habit
+    let habit: Habit
     @State private var isEditing = false
 
     var body: some View {
@@ -43,12 +43,5 @@ struct HabitDetailView: View {
                 habit.name = newName
             }
         }
-    }
-}
-
-#Preview {
-    @Previewable @State var habit = Habit.samples.first!
-    NavigationStack {
-        HabitDetailView(habit: $habit)
     }
 }

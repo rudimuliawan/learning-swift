@@ -9,7 +9,7 @@ import SwiftUI
 
 struct HabitRow: View {
 
-    @Binding var habit: Habit
+    let habit: Habit
 
     var body: some View {
         HStack {
@@ -28,9 +28,4 @@ struct HabitRow: View {
             Text("\(habit.currentStreak())")
         }
     }
-}
-
-#Preview {
-    @Previewable @State var habits = Habit.samples
-    HabitRow(habit: $habits.first!)
 }

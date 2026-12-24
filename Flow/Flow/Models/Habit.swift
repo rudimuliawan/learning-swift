@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SwiftData
 
 extension Habit {
     static let samples: [Habit] = [
@@ -18,10 +19,15 @@ extension Habit {
     ]
 }
 
-struct Habit: Identifiable, Hashable {
-    let id = UUID()
+@Model
+final class Habit {
     var name: String
     var checkIns: [Date]
+
+    init(name: String, checkIns: [Date]) {
+        self.name = name
+        self.checkIns = checkIns
+    }
 
     var isDoneToday: Bool {
         let today = Date.now.startOfDay
@@ -48,7 +54,7 @@ struct Habit: Identifiable, Hashable {
         return streak
     }
 
-    mutating func toggleToday() {
+    func toggleToday() {
         if self.isDoneToday {
             let today = Date.now.startOfDay
             self.checkIns.removeAll(where: {

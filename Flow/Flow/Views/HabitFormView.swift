@@ -64,10 +64,3 @@ struct HabitFormView: View {
         }
     }
 }
-
-#Preview {
-    var habit = Habit.samples.first!
-    HabitFormView(title: habit.name, name: habit.name) { newName in
-        habit.name = newName
-    }
-}
