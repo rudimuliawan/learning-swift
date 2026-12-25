@@ -22,22 +22,24 @@ extension Habit {
 @Model
 final class Habit {
     var name: String
-    var checkIns: [Date]
+    
+    @Relationship(deleteRule: .cascade, inverse: \CheckIn.habit)
+    var checkIns: [CheckIn]
 
-    init(name: String, checkIns: [Date]) {
+    init(name: String, checkIns: [Date] = []) {
         self.name = name
-        self.checkIns = checkIns
+        self.checkIns = checkIns.map{CheckIn(date: $0)}
     }
 
     var isDoneToday: Bool {
         let today = Date.now.startOfDay
         return self.checkIns.contains {
-            $0.startOfDay == today
+            $0.date.startOfDay == today
         }
     }
 
     func currentStreak() -> Int {
-        let checkInDays = Set(self.checkIns.map(\.startOfDay))
+        let checkInDays = Set(self.checkIns.map(\.date.startOfDay))
 
         var streak = 0
         var day = Date.now.startOfDay
@@ -57,11 +59,13 @@ final class Habit {
     func toggleToday() {
         if self.isDoneToday {
             let today = Date.now.startOfDay
-            self.checkIns.removeAll(where: {
-                $0.startOfDay == today
-            })
+            for checkIn in checkIns {
+                if checkIn.date.startOfDay == today {
+                    modelContext?.delete(checkIn)
+                }
+            }
         } else {
-            self.checkIns.append(Date.now)
+            self.checkIns.append(CheckIn(date: .now))
         }
     }
 }

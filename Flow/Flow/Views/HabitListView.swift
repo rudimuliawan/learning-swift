@@ -67,5 +67,8 @@ struct HabitListView: View {
 }
 
 #Preview {
-    HabitListView()
+    HabitListView().modelContainer(
+        for: Habit.self,
+        inMemory: true
+    )
 }
