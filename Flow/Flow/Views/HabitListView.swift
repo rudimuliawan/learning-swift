@@ -17,6 +17,10 @@ struct HabitListView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Last 7 Days") {
+                    WeeklyChartView(habits: habits)
+                }
+
                 Section {
                     ForEach(habits) { habit in
                         NavigationLink(value: habit) {

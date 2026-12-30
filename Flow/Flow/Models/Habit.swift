@@ -47,12 +47,12 @@ final class Habit {
         var day = calendar.startOfDay(for: now)
 
         if !checkInDays.contains(day) {
-            day = day.previousDay
+            day = calendar.date(byAdding: .day, value: -1, to: day)!
         }
 
         while checkInDays.contains(day) {
             streak += 1
-            day = day.previousDay
+            day = calendar.date(byAdding: .day, value: -1, to: day)!
         }
 
         return streak
