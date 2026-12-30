@@ -38,11 +38,13 @@ final class Habit {
         }
     }
 
-    func currentStreak() -> Int {
-        let checkInDays = Set(self.checkIns.map(\.date.startOfDay))
+    func currentStreak(asOf now: Date = .now, calendar: Calendar = .current) -> Int {
+        let checkInDays = Set(self.checkIns.map{
+            calendar.startOfDay(for: $0.date)
+        })
 
         var streak = 0
-        var day = Date.now.startOfDay
+        var day = calendar.startOfDay(for: now)
 
         if !checkInDays.contains(day) {
             day = day.previousDay
